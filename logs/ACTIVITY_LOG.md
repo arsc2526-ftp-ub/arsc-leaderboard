@@ -1,5 +1,11 @@
 # Activity Log
 
+### [2026-12-25 11:29] [Claude Code / New logo and shared browser icon]
+- **Goal**: Use the HD ARSC logo and the same browser icon as every other ARSC site.
+- **Actions**: Replaced `arsc-logo.png`, `favicon.ico`, and `ikon-apple.png`. The icon link pointed to `/favico.ico`, which does not exist; it now points to the real files. This site does not name the faculty, so no text changed.
+- **Files**: `public/*`, `app/layout.tsx`, `logs/*`.
+- **Verification**: Unit, sync, and Rapor contract tests pass, the production build succeeds, and Playwright passes 14/14. The home page was checked at 375 and 1280 px.
+
 ### [2026-12-25 10:53] [Claude Code / Release of Stage 8]
 - **Goal**: Release the periods, member roster, and live Rapor standings after the owner applied the SQL.
 - **Actions**: The owner ran the preflight and Stage 8 SQL in the production SQL Editor and reported every row as PASS (111 members in the standings). Then committed and pushed the frontend.

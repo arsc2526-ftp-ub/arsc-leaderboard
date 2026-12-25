@@ -60,3 +60,11 @@
 - **Context**: The database tests needed Docker, so they were skipped. Vercel used `bun install` with a lockfile from January while CI used npm.
 - **Decision**: Add `@electric-sql/pglite` as a development dependency for `test:db` and for the browser simulation. Remove `bun.lockb`; `vercel.json` uses `npm ci`.
 - **Consequences**: CI and Vercel install the same versions. PGlite does not cover Supabase Auth or Storage, so `arsc-test` is still needed before production.
+
+### [DEC-007] Logo and icon are copies of the arsc-home files
+- **Date**: 2026-12-25
+- **Status**: Accepted
+- **Context**: Every ARSC site had its own crop of the logo and its own icon.
+- **Decision**: The five sites ship the same logo and icon files, with arsc-home as the reference. The logo has a white outline, so one file works in light and dark mode.
+- **Alternatives**: Loading the logo from arsc-home would make this site depend on another one.
+- **Affected**: `public/`, `app/layout.tsx`.

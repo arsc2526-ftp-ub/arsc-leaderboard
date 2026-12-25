@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   description: "Peringkat prestasi kompetisi anggota Agritech Research and Study Club, tersambung langsung dengan Rapor ARSC.",
   keywords: ["ARSC", "kompetisi", "prestasi", "leaderboard"],
   icons: {
-    icon: withBase("/favico.ico"),
+    icon: withBase("/favicon.ico"),
+    apple: withBase("/ikon-apple.png"),
   },
 };
 
