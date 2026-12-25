@@ -15,6 +15,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { withBase } from '@/lib/base-path';
 
+/** Supabase menjawab dalam bahasa Inggris. */
+function authMessage(message: string): string {
+  if (/invalid login credentials/i.test(message)) return 'Email atau kata sandi tidak cocok.';
+  if (/already registered/i.test(message)) return 'Email ini sudah terdaftar. Gunakan tab Masuk.';
+  if (/not confirmed/i.test(message)) return 'Email ini belum dikonfirmasi. Buka dulu tautan di email pendaftaran.';
+  if (/rate limit|too many|security purposes/i.test(message)) return 'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.';
+  if (/password should|weak/i.test(message)) return 'Kata sandi terlalu lemah. Pakai yang lebih panjang.';
+  return 'Belum bisa diproses. Periksa koneksi internet, lalu coba lagi.';
+}
 
 export default function AuthPage() {
   const [loginEmail, setLoginEmail] = useState('');
@@ -48,18 +57,14 @@ export default function AuthPage() {
 
     setIsLoading(true);
     const { error } = await signIn(loginEmail, loginPassword);
-    setIsLoading(false);
 
     if (error) {
-      toast({
-        title: 'Belum dapat masuk',
-        description: error.message === 'Invalid login credentials'
-          ? 'Email atau kata sandi tidak cocok.'
-          : error.message,
-        variant: 'destructive',
-      });
+      setIsLoading(false);
+      setLoginErrors({ password: authMessage(error.message) });
       return;
     }
+
+    // Tombol tetap sibuk sampai halaman utama terbuka.
 
     toast({ title: 'Berhasil masuk', description: 'Anda kembali ke ARSC Leaderboard.' });
     router.push('/');
@@ -76,13 +81,7 @@ export default function AuthPage() {
     setIsLoading(false);
 
     if (error) {
-      toast({
-        title: 'Akun belum dibuat',
-        description: error.message.includes('already registered')
-          ? 'Email ini sudah terdaftar. Gunakan tab Masuk.'
-          : error.message,
-        variant: 'destructive',
-      });
+      setRegisterErrors({ password: authMessage(error.message) });
       return;
     }
 
@@ -170,7 +169,7 @@ export default function AuthPage() {
                   <CardFooter>
                     <Button type="submit" className="h-11 w-full rounded-xl" disabled={isLoading}>
                       {isLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-                      Masuk
+                      {isLoading ? 'Memeriksa akun…' : 'Masuk'}
                     </Button>
                   </CardFooter>
                 </form>
@@ -208,7 +207,7 @@ export default function AuthPage() {
                   <CardFooter>
                     <Button type="submit" className="h-11 w-full rounded-xl" disabled={isLoading}>
                       {isLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-                      Buat akun
+                      {isLoading ? 'Membuat akun…' : 'Buat akun'}
                     </Button>
                   </CardFooter>
                 </form>
@@ -248,7 +247,7 @@ function AuthField({ id, label, type, placeholder, value, onChange, error, icon:
           disabled={disabled}
         />
       </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

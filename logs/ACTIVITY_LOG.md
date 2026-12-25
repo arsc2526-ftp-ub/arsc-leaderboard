@@ -1,5 +1,16 @@
 # Activity Log
 
+### [2026-12-25 17:06] [Claude Code / Clear sign-in feedback, Singapore region, security headers]
+- **Goal**: Make every ARSC sign-in show what it is doing, as part of the security review of all five sites.
+- **Actions**:
+  - Sign-in and sign-up errors are now in Indonesian and stay on the form. The button stays busy until the next page opens.
+  - Signing out only ends the session on this site. It used to sign the account out of every ARSC site.
+  - Server functions run in Singapore (`sin1`), next to the database. They ran in the United States before.
+  - Basic security headers; other sites can no longer frame this one.
+  - Reviewed the functions visitors can call: each one checks the signed-in user itself, so nothing changed there.
+- **Files**: `app/auth/page.tsx`, `src/hooks/useAuth.tsx`, `next.config.ts`, `vercel.json`, `logs/*`.
+- **Verification**: tsc and ESLint without errors, unit 42/42, sync 5/5, database 30/30, Rapor contract passed, build passes, Playwright 14/14. Released on 25 December 2026 after the owner approved.
+
 ### [2026-12-25 11:29] [Claude Code / New logo and shared browser icon]
 - **Goal**: Use the HD ARSC logo and the same browser icon as every other ARSC site.
 - **Actions**: Replaced `arsc-logo.png`, `favicon.ico`, and `ikon-apple.png`. The icon link pointed to `/favico.ico`, which does not exist; it now points to the real files. This site does not name the faculty, so no text changed.

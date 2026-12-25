@@ -68,3 +68,11 @@
 - **Decision**: The five sites ship the same logo and icon files, with arsc-home as the reference. The logo has a white outline, so one file works in light and dark mode.
 - **Alternatives**: Loading the logo from arsc-home would make this site depend on another one.
 - **Affected**: `public/`, `app/layout.tsx`.
+
+### [DEC-008] Sign out locally and run next to the database
+- **Date**: 2026-12-25
+- **Status**: Accepted, released 25 December 2026
+- **Context**: All ARSC sites share one Supabase Auth, and the database is in Singapore while the Vercel functions ran in the United States.
+- **Decision**: Sign out with scope `local`, and set the function region to `sin1`.
+- **Consequences**: Signing out everywhere now means signing out of each site, or changing the password.
+- **Affected**: `src/hooks/useAuth.tsx`, `vercel.json`.

@@ -260,7 +260,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
+    // Hanya di sini. Bawaan Supabase ikut mengeluarkan akun ini dari Halo, Printing, dan Home.
+    await supabase.auth.signOut({ scope: 'local' });
     accountRequestRef.current += 1;
     currentUserIdRef.current = null;
     setUser(null);
