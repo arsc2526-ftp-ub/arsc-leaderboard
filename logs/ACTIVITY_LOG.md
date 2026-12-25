@@ -1,5 +1,11 @@
 # Activity Log
 
+### [2026-12-25 18:04] [Claude Code / Rapor link variable connected again]
+- **Goal**: Restore linking an account to its Rapor data.
+- **Actions**: `RAPOR_ACCESS_CODE_PEPPER` is a Vercel team variable and did not move with the project. With the owner's approval it was linked to this project, and the same commit was redeployed. The variable's value was corrected at 18:41 and the site was redeployed once more.
+- **Files**: `logs/ACTIVITY_LOG.md`.
+- **Verification**: Public pages open normally. Linking an account was not tried, because it needs a signed-in member and a real code.
+
 ### [2026-12-25 17:06] [Claude Code / Clear sign-in feedback, Singapore region, security headers]
 - **Goal**: Make every ARSC sign-in show what it is doing, as part of the security review of all five sites.
 - **Actions**:
