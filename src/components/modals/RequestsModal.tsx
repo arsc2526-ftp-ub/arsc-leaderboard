@@ -24,7 +24,7 @@ export function RequestsModal({ user }: RequestsModalProps) {
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Permintaan saya</DialogTitle>
-          <DialogDescription>Lacak usulan kompetisi, partisipasi, dan percakapan dengan admin.</DialogDescription>
+          <DialogDescription>Usulan, pengajuan, dan percakapan Anda dengan admin.</DialogDescription>
         </DialogHeader>
         <RequestsHistory user={user} className="py-2" />
       </DialogContent>

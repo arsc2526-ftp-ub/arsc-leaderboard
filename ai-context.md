@@ -1,3 +1,5 @@
+> **Riwayat lama (Januari 2026).** Tidak menggambarkan kode sekarang. Baca `README.md`, `docs/MAINTAINER_GUIDE.md`, dan `logs/`.
+
 # AI Context Log
 
 ## Current Task Status

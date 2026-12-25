@@ -1,6 +1,6 @@
 ---
 status: active
-last_verified: 2026-08-15
+last_verified: 2026-12-25
 audience: maintainers-operators-and-ai
 sensitivity: internal
 ---
@@ -17,15 +17,18 @@ This guide corrects the operational interpretation of older README/marketing sta
 | 4 | Shared identity and minimized public reads | Remotely verified. |
 | 5 | Configurable scoring and snapshots | Remotely verified. |
 | 6 | Competition proposals and tracks | Remotely verified. |
-| 7 | Case messages, notifications, rejection reasons, guarded deletion, mobile routes | Local implementation/validation passed; preserved closeout says remote SQL and frontend were not run. |
+| 7 | Case messages, notifications, rejection reasons, guarded deletion, mobile routes | Live on production since 2026-12-06 (35 checks, 0 FAIL). |
+| 8 | Periods with archives, member roster, recorded achievements, standings read live from Rapor | Local tests passed 2026-12-25. **SQL and frontend not released yet.** Runbook: `deployment/remote/stage8_periods_runbook.md`. |
 
-Remote state can change after this date. Recheck it. In particular, never deploy a Stage 7 frontend against a database that lacks its Stage 7 objects.
+Remote state can change after this date. Recheck it. In particular, never deploy the Stage 8 frontend against a database that lacks its Stage 8 objects.
 
 ## Product behavior
 
 Members can link shared identity, inspect rankings and participation state, submit achievements/evidence, and propose missing competitions/tracks. Administrators manage competitions, configurable scoring, proposals, and participation review. Stage 7 locally adds member/admin conversations, internal notes, notifications, required visible rejection reasons, and narrowly guarded permanent deletion.
 
 The current notification model refreshes when opened, on window focus, and periodically. Do not call it realtime unless a database subscription is actually present and verified. Do not restore the old “top 10” product description without checking current ranking behavior.
+
+Since Stage 8 the standings come from one public function, `get_leaderboard_standings(period)`. It merges three sources per member and competition and keeps the highest points: the Rapor release chosen for the period, approved submissions, and achievements recorded by admins. Archiving a period stores the finished standings, so later changes do not reach it. Officers follow `MULAI_DI_SINI/BACA_DULU.md`.
 
 ## Critical boundaries
 
@@ -46,8 +49,8 @@ npm run build
 
 Additional suites:
 
-- `npm run test:db`: isolated local Supabase database contract tests.
-- `npm run test:e2e`: Playwright browser tests with a controlled local/CI environment.
+- `npm run test:db`: every stage and its checks on an in-memory Postgres (PGlite). No Docker needed.
+- `npm run test:e2e`: Playwright against `tests/e2e/supabase-sim.mjs`, which runs the real SQL with synthetic people. It never uses `.env.local`.
 
 Do not point database or browser automation at production accounts. Build/unit success alone does not verify remote policies or stage deployment.
 
@@ -82,5 +85,5 @@ The owner approved serving Leaderboard at `https://<domain>/app/leaderboard` thr
 
 - **Release gate:** the basePath change must not reach production before Stage 7R is complete (see the Stage 7 remote release section above).
 - After migration, Leaderboard and Halo share one origin, so their Supabase session cookie is shared (owner-approved SSO) and logout is shared too.
-- Audit finding: `src/proxy.ts` is probably inactive because `app/` is at the repository root. Track and fix it separately.
+- `src/proxy.ts` was inactive because `app/` is at the repository root. It was removed on 2026-12-25; the browser client refreshes the session.
 - Cross-system map: arsc-home `docs/ECOSYSTEM.md` and `docs/MULTI_ZONES_RUNBOOK.md`. Umbrella context: `ARSC_SYSTEM_HANDOFF_ADDENDUM_2026-09-28.md` in the managed ARSC workspace.

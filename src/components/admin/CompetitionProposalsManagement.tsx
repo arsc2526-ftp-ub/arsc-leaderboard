@@ -226,7 +226,7 @@ export function CompetitionProposalsManagement() {
       return;
     }
     if (form.mode === 'new' && (!form.title.trim() || !form.date || !form.category.trim() || form.rules.length === 0)) {
-      toast({ title: 'Kompetisi belum lengkap', description: 'Lengkapi nama, tanggal, tingkat, dan preset scoring.', variant: 'destructive' });
+      toast({ title: 'Kompetisi belum lengkap', description: 'Lengkapi nama, tanggal, tingkat, dan pilihan poin.', variant: 'destructive' });
       return;
     }
     if (form.mode === 'existing' && !form.competitionId) return;
@@ -279,7 +279,7 @@ export function CompetitionProposalsManagement() {
 
   if (loadError) {
     return (
-      <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-5">
+      <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-5">
         <p className="font-medium text-destructive">Usulan belum dapat dimuat</p>
         <p className="mt-1 text-sm text-muted-foreground">{loadError}</p>
         <Button className="mt-4 gap-2" variant="outline" size="sm" onClick={() => void fetchData()}>
@@ -295,9 +295,9 @@ export function CompetitionProposalsManagement() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border bg-muted/25 p-4 text-sm leading-6 text-muted-foreground">
+      <div className="rounded-lg border bg-muted/25 p-4 text-sm leading-6 text-muted-foreground">
         Anggota dapat mengusulkan lomba yang belum ada. Terima sebagai kompetisi baru, tambahkan kategori ke acara
-        yang sudah ada, atau minta informasi tambahan. Pengajuan partisipasi dibuat otomatis setelah usulan diterima.
+        yang sudah ada, atau minta informasi tambahan. Pengajuan prestasinya dibuat otomatis setelah usulan diterima.
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -364,7 +364,7 @@ export function CompetitionProposalsManagement() {
 
           {reviewing && form && (
             <div className="space-y-6 py-2">
-              <div className="grid gap-3 rounded-2xl border bg-muted/25 p-4 text-sm sm:grid-cols-2">
+              <div className="grid gap-3 rounded-lg border bg-muted/25 p-4 text-sm sm:grid-cols-2">
                 <div><p className="text-xs text-muted-foreground">Usulan</p><p className="font-medium">{reviewing.proposed_title}</p></div>
                 <div><p className="text-xs text-muted-foreground">Penyelenggara</p><p className="font-medium">{reviewing.proposed_organizer}</p></div>
                 <div><p className="text-xs text-muted-foreground">Kategori/cabang</p><p className="font-medium">{reviewing.proposed_track_name}</p></div>
@@ -387,18 +387,18 @@ export function CompetitionProposalsManagement() {
               </div>
 
               {form.mode === 'new' ? (
-                <div className="space-y-4 rounded-2xl border p-4">
+                <div className="space-y-4 rounded-lg border p-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2 sm:col-span-2"><Label>Nama kompetisi</Label><Input value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} /></div>
                     <div className="space-y-2"><Label>Tanggal</Label><Input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></div>
                     <div className="space-y-2"><Label>Tingkat/kategori</Label><Input value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} /></div>
                     <div className="space-y-2 sm:col-span-2"><Label>Deskripsi</Label><Textarea value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} rows={3} /></div>
-                    <div className="space-y-2"><Label>Preset scoring</Label><Select value={form.templateId ?? ''} onValueChange={applyTemplate}><SelectTrigger><SelectValue placeholder="Pilih preset" /></SelectTrigger><SelectContent>{templates.map((template) => <SelectItem key={template.id} value={template.id}>{template.name}</SelectItem>)}</SelectContent></Select></div>
+                    <div className="space-y-2"><Label>Pilihan poin</Label><Select value={form.templateId ?? ''} onValueChange={applyTemplate}><SelectTrigger><SelectValue placeholder="Pilih preset" /></SelectTrigger><SelectContent>{templates.map((template) => <SelectItem key={template.id} value={template.id}>{template.name}</SelectItem>)}</SelectContent></Select></div>
                     <div className="space-y-2"><Label>Kategori/cabang dibuat</Label><Input value={form.trackName} onChange={(event) => setForm({ ...form, trackName: event.target.value, tracks: [{ name: event.target.value }] })} /></div>
                   </div>
                 </div>
               ) : (
-                <div className="space-y-4 rounded-2xl border p-4">
+                <div className="space-y-4 rounded-lg border p-4">
                   <div className="space-y-2"><Label>Kompetisi terdaftar</Label><Select value={form.competitionId} onValueChange={selectExistingCompetition}><SelectTrigger><SelectValue placeholder="Pilih kompetisi" /></SelectTrigger><SelectContent>{competitions.map((competition) => <SelectItem key={competition.id} value={competition.id}>{competition.title}</SelectItem>)}</SelectContent></Select></div>
                   {existingCompetition && (
                     <div className="grid gap-4 sm:grid-cols-2">

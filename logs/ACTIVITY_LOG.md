@@ -1,5 +1,31 @@
 # Activity Log
 
+### [2026-12-25 10:53] [Claude Code / Release of Stage 8]
+- **Goal**: Release the periods, member roster, and live Rapor standings after the owner applied the SQL.
+- **Actions**: The owner ran the preflight and Stage 8 SQL in the production SQL Editor and reported every row as PASS (111 members in the standings). Then committed and pushed the frontend.
+- **Verification**: Before the push: tsc and ESLint clean, unit 42/42, sync 5/5, database 30/30, contract passed. Playwright 14/14 passed on the same code.
+- **Files**: `logs/ACTIVITY_LOG.md`.
+
+### [2026-12-25 10:20] [Claude Code / Stage 8 rehearsed and applied to arsc-test]
+- **Goal**: Prove the Stage 8 SQL fits the real schema before asking to run it on production.
+- **Actions**: Ran preflight, apply, and verify on a RAM-only restore of the 24 December production backup, then on `arsc-test` after an encrypted backup of it.
+- **Verification**: Preflight 7/7 PASS and verify 8/8 PASS on both, with 111 members in the standings. Nothing was changed in `arsc`.
+- **Files**: `logs/ACTIVITY_LOG.md`.
+
+### [2026-12-25 06:50] [Claude Code / Periods, members, live Rapor standings, and arsc-home design]
+- **Goal**: Make the standings follow Rapor live, let officers run a whole period without a programmer, and match the arsc-home design (owner request, priority 2).
+- **Actions**:
+  - Stage 8 SQL with preflight, verification, rollback, and runbook: periods with frozen archives, a member roster on top of Rapor, achievements recorded by admins, admin access, and one public function for the standings.
+  - New public pages and a new admin panel with six tabs: Pengajuan, Usulan, Anggota, Kompetisi, Periode, Akses. Members can be pasted from Excel, and achievements are downloaded as a CSV for Rapor.
+  - The contract now covers the standings and the CSV, and is checked in both repos.
+  - `test:db` runs every stage on an in-memory Postgres instead of Docker. The browser tests run against a Supabase simulation with the real SQL and synthetic people.
+  - Upgraded Next.js to 16.5.3 because 16.3.5 has critical advisories, and removed 26 unused packages, 28 unused UI files, the inactive `src/proxy.ts`, and superseded loose scripts.
+  - Vercel now installs with npm. It used a bun lockfile from January that no longer matched `package.json`.
+  - Removed the setting that let the image optimiser fetch from any website.
+  - Officer guide in `MULAI_DI_SINI/BACA_DULU.md`, new README, and updated maintainer guide.
+- **Verification**: lint 0 errors, unit 42/42, sync 5/5, contract passed in both repos, database 30/30, browser 14/14, production build passed, `npm audit` 0 findings. Screenshots reviewed at 375 and 1280 px. The Rapor pipeline test confirms that an achievement from the Leaderboard CSV is marked and not counted twice.
+- **Not done**: Stage 8 SQL has not been run on `arsc-test` or production, and nothing has been released. Real accounts, real phones, and the npm install on Vercel are untested.
+
 ### [2026-12-06] [Vero + Kael / Stage 7R Production Closeout & Multi-Zones Merge]
 - **Goal**: Close out Stage 7R on production Supabase `arsc` (`jyznguhencjwtzupxjjk`) and merge `feat/multi-zone-basepath` into `main`.
 - **Actions**:

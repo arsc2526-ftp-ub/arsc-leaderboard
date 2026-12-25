@@ -237,7 +237,7 @@ export function ParticipationManagement() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Cari pengguna atau kompetisi..."
+            placeholder="Cari anggota atau kompetisi"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -251,7 +251,7 @@ export function ParticipationManagement() {
             <TableRow>
               <TableHead>
                 <Button variant="ghost" size="sm" onClick={() => handleSort('user')} className="font-semibold -ml-2">
-                  Pengguna <SortIcon field="user" />
+                  Anggota <SortIcon field="user" />
                 </Button>
               </TableHead>
               <TableHead>
@@ -267,7 +267,7 @@ export function ParticipationManagement() {
               </TableHead>
               <TableHead>
                 <Button variant="ghost" size="sm" onClick={() => handleSort('created_at')} className="font-semibold -ml-2">
-                  Waktu Kirim <SortIcon field="created_at" />
+                  Dikirim <SortIcon field="created_at" />
                 </Button>
               </TableHead>
               <TableHead className="text-right">Aksi</TableHead>
@@ -277,12 +277,12 @@ export function ParticipationManagement() {
             {sortedAndFilteredLogs.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                  Tidak ada data partisipasi
+                  Belum ada pengajuan
                 </TableCell>
               </TableRow>
             ) : (
               sortedAndFilteredLogs.map((log) => (
-                <TableRow key={log.id} className="table-row-hover">
+                <TableRow key={log.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
                       <Avatar className="w-8 h-8">
@@ -349,9 +349,9 @@ export function ParticipationManagement() {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Tinjau Partisipasi</DialogTitle>
+            <DialogTitle>Tinjau pengajuan</DialogTitle>
             <DialogDescription>
-              Tinjau partisipasi oleh {reviewingLog?.profile?.full_name} untuk {reviewingLog?.competition?.title}.
+              {reviewingLog?.profile?.full_name}, {reviewingLog?.competition?.title}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
@@ -380,7 +380,7 @@ export function ParticipationManagement() {
             
             {reviewingLog?.status === 'pending' && reviewStatus === 'approved' && (
               <div className="space-y-2">
-                <Label>Capaian terverifikasi *</Label>
+                <Label>Capaian yang disetujui *</Label>
                 <Select value={reviewRuleId} onValueChange={setReviewRuleId}>
                   <SelectTrigger>
                     <SelectValue placeholder="Pilih capaian sesuai bukti..." />

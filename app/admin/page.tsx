@@ -2,170 +2,81 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { useAuth } from '@/hooks/useAuth';
+import { Loader2 } from 'lucide-react';
+import { AccessManagement } from '@/components/admin/AccessManagement';
+import { CompetitionProposalsManagement } from '@/components/admin/CompetitionProposalsManagement';
+import { CompetitionsManagement } from '@/components/admin/CompetitionsManagement';
+import { MembersManagement } from '@/components/admin/MembersManagement';
+import { ParticipationManagement } from '@/components/admin/ParticipationManagement';
+import { PeriodManagement, useOverview } from '@/components/admin/PeriodManagement';
 import { Header } from '@/components/layout/Header';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { UsersManagement } from '@/components/admin/UsersManagement';
-import { ParticipationManagement } from '@/components/admin/ParticipationManagement';
-import { CompetitionsManagement } from '@/components/admin/CompetitionsManagement';
-import { CompetitionProposalsManagement } from '@/components/admin/CompetitionProposalsManagement';
-import { Loader2, Users, ClipboardList, Award, Shield, Inbox } from 'lucide-react';
-import { m } from 'framer-motion';
-import { pageTransition, staggerContainer, staggerItem, fadeInUp } from '@/lib/motion';
+import { useAuth } from '@/hooks/useAuth';
+
+const TABS = [
+  { value: 'submissions', label: 'Pengajuan', hint: 'Periksa bukti dari anggota, lalu setujui atau tolak.', Content: ParticipationManagement },
+  { value: 'proposals', label: 'Usulan', hint: 'Kompetisi yang diusulkan anggota karena belum ada di daftar.', Content: CompetitionProposalsManagement },
+  { value: 'members', label: 'Anggota', hint: 'Tambah atau keluarkan anggota, catat prestasi, dan unduh data untuk Rapor.', Content: MembersManagement },
+  { value: 'competitions', label: 'Kompetisi', hint: 'Daftar kompetisi yang bisa dipilih anggota beserta poinnya.', Content: CompetitionsManagement },
+  { value: 'period', label: 'Periode', hint: 'Pilih sumber data Rapor, arsipkan periode, dan mulai periode baru.', Content: PeriodManagement },
+  { value: 'access', label: 'Akses', hint: 'Siapa saja yang bisa membuka panel admin ini.', Content: AccessManagement },
+];
 
 export default function AdminPage() {
   const { user, isAdmin, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && (!user || !isAdmin)) {
-      router.push('/auth');
-    }
+    if (!isLoading && (!user || !isAdmin)) router.replace('/auth');
   }, [user, isAdmin, isLoading, router]);
 
-  if (isLoading) {
+  if (isLoading || !user || !isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <m.div 
-          className="flex flex-col items-center gap-4"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="relative">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Shield className="w-8 h-8 text-primary" />
-            </div>
-            <Loader2 className="w-6 h-6 animate-spin text-primary absolute -bottom-1 -right-1 bg-background rounded-full" />
-          </div>
-          <p className="text-muted-foreground">Memuat dashboard admin...</p>
-        </m.div>
+      <div className="flex min-h-[60vh] items-center justify-center gap-3 text-muted-foreground" role="status">
+        <Loader2 className="size-5 animate-spin" aria-hidden /> Memeriksa akses admin
       </div>
     );
   }
+  return <AdminPanel />;
+}
 
-  if (!user || !isAdmin) {
-    return null;
-  }
+function AdminPanel() {
+  const { data } = useOverview();
+  const waiting: Record<string, number | undefined> = { submissions: data?.pending_logs, proposals: data?.pending_proposals };
 
   return (
-    <m.div 
-      className="min-h-screen bg-background"
-      variants={pageTransition}
-      initial="hidden"
-      animate="visible"
-    >
+    <>
       <Header />
-      
-      <main className="container py-6 md:py-8">
-        <m.div 
-          className="mb-6 md:mb-8"
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-        >
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-xl bg-primary/10">
-              <Shield className="w-6 h-6 text-primary" />
-            </div>
-            <h1 className="text-2xl md:text-3xl font-bold">Dashboard Admin</h1>
+      <main className="container py-8 md:py-10">
+        <h1 className="text-3xl font-extrabold tracking-[-0.025em] md:text-4xl">Panel admin</h1>
+        <Tabs defaultValue="submissions" className="mt-6">
+          <div className="-mx-4 overflow-x-auto border-b px-4">
+            <TabsList className="h-auto w-max gap-1 rounded-none bg-transparent p-0">
+              {TABS.map((tab) => (
+                <TabsTrigger
+                  key={tab.value}
+                  value={tab.value}
+                  className="min-h-11 rounded-none border-b-2 border-transparent px-3 font-semibold data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                >
+                  {tab.label}
+                  {Boolean(waiting[tab.value]) && (
+                    <span className="ml-1.5 rounded-full bg-primary px-1.5 py-0.5 text-[0.7rem] leading-none tabular-nums text-primary-foreground">
+                      {waiting[tab.value]}<span className="sr-only"> menunggu</span>
+                    </span>
+                  )}
+                </TabsTrigger>
+              ))}
+            </TabsList>
           </div>
-          <p className="text-muted-foreground">Kelola pengguna, katalog kompetisi, usulan anggota, dan catatan partisipasi</p>
-        </m.div>
-
-        <m.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          <Tabs defaultValue="users" className="space-y-6">
-            <m.div variants={staggerItem}>
-              <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid h-auto p-1 gap-1">
-                <TabsTrigger value="users" className="gap-2 py-2.5 data-[state=active]:shadow-sm">
-                  <Users className="w-4 h-4" />
-                  <span className="hidden sm:inline">Pengguna</span>
-                </TabsTrigger>
-                <TabsTrigger value="competitions" className="gap-2 py-2.5 data-[state=active]:shadow-sm">
-                  <Award className="w-4 h-4" />
-                  <span className="hidden sm:inline">Kompetisi</span>
-                </TabsTrigger>
-                <TabsTrigger value="proposals" className="gap-2 py-2.5 data-[state=active]:shadow-sm">
-                  <Inbox className="w-4 h-4" />
-                  <span className="hidden sm:inline">Usulan</span>
-                </TabsTrigger>
-                <TabsTrigger value="participation" className="gap-2 py-2.5 data-[state=active]:shadow-sm">
-                  <ClipboardList className="w-4 h-4" />
-                  <span className="hidden sm:inline">Log</span>
-                </TabsTrigger>
-              </TabsList>
-            </m.div>
-
-            <m.div variants={staggerItem}>
-              <TabsContent value="users" className="mt-0">
-                <Card className="shadow-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Users className="w-5 h-5 text-primary" />
-                      Manajemen Pengguna
-                    </CardTitle>
-                    <CardDescription>Buat, edit, dan kelola profil pengguna</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <UsersManagement />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="competitions" className="mt-0">
-                <Card className="shadow-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Award className="w-5 h-5 text-primary" />
-                      Manajemen Kompetisi
-                    </CardTitle>
-                    <CardDescription>Kelola kompetisi, preset, dan aturan poin</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <CompetitionsManagement />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="participation" className="mt-0">
-                <Card className="shadow-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <ClipboardList className="w-5 h-5 text-primary" />
-                      Log Partisipasi
-                    </CardTitle>
-                    <CardDescription>Tinjau bukti dan tetapkan capaian terverifikasi</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ParticipationManagement />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="proposals" className="mt-0">
-                <Card className="shadow-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Inbox className="w-5 h-5 text-primary" />
-                      Usulan Kompetisi
-                    </CardTitle>
-                    <CardDescription>Tinjau lomba yang diajukan anggota dan tambahkan ke katalog</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <CompetitionProposalsManagement />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </m.div>
-          </Tabs>
-        </m.div>
+          {TABS.map(({ value, label, hint, Content }) => (
+            <TabsContent key={value} value={value} className="mt-0 pt-6">
+              <h2 className="sr-only">{label}</h2>
+              <p className="mb-6 text-sm text-muted-foreground">{hint}</p>
+              <Content />
+            </TabsContent>
+          ))}
+        </Tabs>
       </main>
-    </m.div>
+    </>
   );
 }

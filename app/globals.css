@@ -2,172 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Same palette as arsc-home (app/globals.css there is the reference), written as HSL for Tailwind 3. */
 @layer base {
   :root {
-    --background: 220 24% 97%;
-    --foreground: 222 43% 12%;
-
+    --background: 20 60% 99%;
+    --foreground: 226 60% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
+    --card-foreground: 226 60% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    --primary: 218 86% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 18% 94%;
-    --secondary-foreground: 222 47% 20%;
-
-    --muted: 220 17% 93%;
-    --muted-foreground: 220 9% 43%;
-
-    --accent: 218 70% 94%;
-    --accent-foreground: 218 76% 43%;
-
-    --destructive: 0 84% 60%;
+    --popover-foreground: 226 60% 10%;
+    --primary: 209 95% 24%;
+    --primary-foreground: 20 60% 99%;
+    --secondary: 199 53% 94%;
+    --secondary-foreground: 218 100% 16%;
+    --muted: 210 44% 96%;
+    --muted-foreground: 215 22% 36%;
+    --accent: 198 60% 92%;
+    --accent-foreground: 209 95% 24%;
+    --destructive: 4 76% 40%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 87%;
-    --input: 220 15% 87%;
-    --ring: 218 86% 55%;
-
-    --radius: 1rem;
-
-    /* Custom tokens - Vibrant palette */
-    --primary-light: 217 91% 60%;
-    --primary-dark: 217 91% 40%;
-    
-    /* Fun accent colors for variety */
-    --success: 160 84% 39%;
+    --border: 209 42% 88%;
+    --input: 209 42% 88%;
+    --ring: 193 80% 35%;
+    --success: 150 59% 30%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
+    --warning: 39 100% 27%;
     --warning-foreground: 0 0% 100%;
-    
-    /* Vibrant accent palette - adds fun and energy */
-    --violet: 262 83% 58%;
-    --violet-foreground: 0 0% 100%;
-    --pink: 330 81% 60%;
-    --pink-foreground: 0 0% 100%;
-    --cyan: 189 94% 43%;
-    --cyan-foreground: 0 0% 100%;
-    --orange: 25 95% 53%;
-    --orange-foreground: 0 0% 100%;
-    
-    /* Rank colors - shiny and motivating */
-    --gold: 45 100% 51%;
-    --silver: 220 9% 70%;
-    --bronze: 25 67% 47%;
-
-    /* Gradients - energetic and modern */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(217 91% 45%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(220 20% 98%) 0%, hsl(220 30% 95%) 50%, hsl(217 91% 97%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(220 20% 99%) 100%);
-    --gradient-vibrant: linear-gradient(135deg, hsl(218 86% 55%) 0%, hsl(201 88% 48%) 100%);
-    --gradient-success: linear-gradient(135deg, hsl(160 84% 45%) 0%, hsl(160 84% 35%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(330 81% 60%) 100%);
-    --gradient-cool: linear-gradient(135deg, hsl(189 94% 43%) 0%, hsl(217 91% 55%) 100%);
-
-    /* Enhanced Shadows - softer, more modern */
-    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.04);
-    --shadow-md: 0 8px 24px -18px hsl(222 47% 11% / 0.28);
-    --shadow-lg: 0 18px 44px -28px hsl(222 47% 11% / 0.32);
-    --shadow-xl: 0 28px 70px -38px hsl(222 47% 11% / 0.4);
-    --shadow-glow: 0 0 20px hsl(217 91% 50% / 0.2);
-    --shadow-card: 0 10px 30px -24px hsl(222 47% 11% / 0.3);
-    --shadow-card-hover: 0 20px 44px -30px hsl(222 47% 11% / 0.38);
-    
-    /* Colored glows for fun effects */
-    --shadow-glow-primary: 0 0 24px hsl(217 91% 50% / 0.25);
-    --shadow-glow-success: 0 0 24px hsl(160 84% 39% / 0.25);
-    --shadow-glow-gold: 0 0 24px hsl(45 100% 51% / 0.35);
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 217 91% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 91% 96%;
-    --sidebar-accent-foreground: 217 91% 45%;
-    --sidebar-border: 220 13% 93%;
-    --sidebar-ring: 217 91% 50%;
+    --ocean-950: 226 60% 10%;
+    --ocean-200: 193 66% 74%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 220 14% 96%;
-
-    --card: 222 47% 9%;
-    --card-foreground: 220 14% 96%;
-
-    --popover: 222 47% 9%;
-    --popover-foreground: 220 14% 96%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 6%;
-
-    --secondary: 222 47% 14%;
-    --secondary-foreground: 220 14% 92%;
-
-    --muted: 222 47% 16%;
-    --muted-foreground: 220 9% 60%;
-
-    --accent: 217 60% 22%;
-    --accent-foreground: 217 91% 70%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 222 47% 16%;
-    --input: 222 47% 16%;
-    --ring: 217 91% 60%;
-
-    /* Dark mode vibrant accents */
-    --violet: 262 83% 65%;
-    --pink: 330 81% 65%;
-    --cyan: 189 94% 50%;
-    --orange: 25 95% 58%;
-
-    /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 55%) 0%, hsl(217 91% 40%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 8%) 50%, hsl(217 60% 10%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(222 47% 10%) 0%, hsl(222 47% 8%) 100%);
-    --gradient-vibrant: linear-gradient(135deg, hsl(217 91% 50%) 0%, hsl(262 83% 55%) 50%, hsl(330 81% 55%) 100%);
-
-    /* Dark mode shadows */
-    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.3), 0 1px 2px hsl(0 0% 0% / 0.2);
-    --shadow-card-hover: 0 12px 24px hsl(0 0% 0% / 0.4), 0 4px 8px hsl(0 0% 0% / 0.3);
-
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 220 14% 96%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 222 47% 6%;
-    --sidebar-accent: 217 60% 18%;
-    --sidebar-accent-foreground: 217 91% 70%;
-    --sidebar-border: 222 47% 14%;
-    --sidebar-ring: 217 91% 60%;
+    --background: 224 61% 6%;
+    --foreground: 210 44% 96%;
+    --card: 220 60% 10%;
+    --card-foreground: 210 44% 96%;
+    --popover: 220 60% 10%;
+    --popover-foreground: 210 44% 96%;
+    --primary: 193 59% 56%;
+    --primary-foreground: 224 61% 6%;
+    --secondary: 216 63% 16%;
+    --secondary-foreground: 196 63% 91%;
+    --muted: 216 63% 16%;
+    --muted-foreground: 212 35% 71%;
+    --accent: 214 64% 21%;
+    --accent-foreground: 192 70% 73%;
+    --destructive: 4 83% 65%;
+    --destructive-foreground: 224 61% 6%;
+    --border: 215 54% 22%;
+    --input: 215 54% 22%;
+    --ring: 193 59% 56%;
+    --success: 150 44% 56%;
+    --success-foreground: 224 61% 6%;
+    --warning: 41 71% 58%;
+    --warning-foreground: 224 61% 6%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    letter-spacing: -0.01em;
-    /* Prevent layout shift when modals hide scrollbars */
-    scrollbar-gutter: stable;
   }
 
   html {
     @apply scroll-smooth;
   }
-  
-  /* Reduced motion support */
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Prevent layout shift when modals hide scrollbars */
+    scrollbar-gutter: stable;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -176,314 +95,18 @@
 }
 
 @layer components {
-  /* Glass morphism card - modern frosted glass effect */
-  .glass-card {
-    @apply bg-card/80 backdrop-blur-md border border-border/50 shadow-card;
+  /* Grid paper behind page headers, as on the ARSC site */
+  .bg-atelier-grid {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse 68% 52% at 86% 12%, hsl(var(--ring) / 0.1), transparent 65%),
+      radial-gradient(ellipse 58% 48% at 8% 88%, hsl(var(--primary) / 0.06), transparent 60%),
+      linear-gradient(to right, hsl(var(--primary) / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--primary) / 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
   }
 
-  /* Hover lift effect with smooth shadow transition */
-  .hover-lift {
-    @apply transition-all duration-300 ease-out;
-  }
-  .hover-lift:hover {
-    @apply -translate-y-0.5;
-    box-shadow: var(--shadow-card-hover);
-  }
-
-  /* Primary gradient button - vibrant and energetic */
-  .btn-primary-gradient {
-    background: var(--gradient-primary);
-    @apply text-primary-foreground shadow-md transition-all duration-200;
-  }
-  .btn-primary-gradient:hover {
-    @apply shadow-lg brightness-110;
-    box-shadow: var(--shadow-glow-primary);
-  }
-
-  /* Vibrant gradient button - multi-color, eye-catching */
-  .btn-vibrant-gradient {
-    background: var(--gradient-vibrant);
-    @apply text-white font-medium shadow-md transition-all duration-200;
-  }
-  .btn-vibrant-gradient:hover {
-    @apply shadow-lg brightness-105;
-  }
-
-  /* Rank badges */
-  .rank-badge {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl text-sm font-semibold transition-colors duration-200;
-  }
-
-  .rank-gold {
-    @apply border border-amber-300/70 bg-amber-100 text-amber-800;
-    box-shadow: none;
-  }
-
-  .rank-silver {
-    @apply border border-slate-300 bg-slate-100 text-slate-700;
-    box-shadow: none;
-  }
-
-  .rank-bronze {
-    @apply border border-orange-300/80 bg-orange-100 text-orange-800;
-    box-shadow: none;
-  }
-
-  .rank-default {
-    @apply bg-muted text-muted-foreground font-semibold;
-  }
-
-  /* Table row with smooth hover */
-  .table-row-hover {
-    @apply transition-colors duration-200;
-  }
-  .table-row-hover:hover {
-    @apply bg-muted/45;
-  }
-
-  /* Enhanced skeleton with shimmer effect */
-  .skeleton-pulse {
-    @apply animate-pulse bg-muted rounded;
-  }
-
-  /* Status badges - clear visual hierarchy */
-  .status-badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors;
-  }
-
-  .status-pending {
-    @apply bg-warning/15 text-warning border border-warning/20;
-  }
-
-  .status-approved {
-    @apply bg-success/15 text-success border border-success/20;
-  }
-
-  .status-rejected {
-    @apply bg-destructive/15 text-destructive border border-destructive/20;
-  }
-
-  /* Gradient text - for hero headlines */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-vibrant);
-  }
-
-  .text-gradient-primary {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
-  }
-
-  /* Card with colored top border accent */
-  .card-accent-top {
-    @apply relative overflow-hidden;
-  }
-  .card-accent-top::before {
-    content: '';
-    @apply absolute top-0 left-0 right-0 h-1;
-    background: var(--gradient-vibrant);
-  }
-
-  /* Interactive card - lifts on hover */
-  .card-interactive {
-    @apply bg-card border border-border/50 rounded-xl shadow-card transition-all duration-300;
-  }
-  .card-interactive:hover {
-    @apply border-border;
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-2px);
-  }
-
-  /* Subtle pattern background */
-  .bg-pattern {
-    background-image: radial-gradient(hsl(var(--muted)) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-
-  /* Focus ring - accessible and visible */
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
-  }
-
-  /* Touch-friendly targets */
-  .touch-target {
-    @apply min-h-[44px] min-w-[44px];
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Spring-like easing for more natural feel */
-  .ease-spring {
-    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .ease-bounce {
-    transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-
-  /* Enhanced entrance animations with spring-like easing */
-  .animate-in {
-    animation: animate-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes animate-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px) scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  /* Dialog animations */
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes dialogIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  .animate-scale-in {
-    animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes scale-in {
-    from {
-      transform: scale(0.8);
-      opacity: 0;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes slide-up {
-    from {
-      transform: translateY(30px);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  /* Staggered row animation for leaderboard */
-  .animate-stagger-in {
-    animation: stagger-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    opacity: 0;
-  }
-
-  @keyframes stagger-in {
-    from {
-      opacity: 0;
-      transform: translateX(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  /* Gold shimmer effect for #1 rank */
-  @keyframes gold-shimmer {
-    0%, 100% {
-      box-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
-    }
-    50% {
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.8), 0 0 30px rgba(245, 158, 11, 0.4);
-    }
-  }
-
-  /* Fun bounce animation for icons */
-  .animate-bounce-subtle {
-    animation: bounce-subtle 2s ease-in-out infinite;
-  }
-
-  @keyframes bounce-subtle {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
-  }
-
-  /* Pop animation for buttons/badges on interaction */
-  .animate-pop {
-    animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes pop {
-    0% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.15);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  /* Gentle float animation for cards */
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  /* Pulse glow for important elements */
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 0 0 rgba(var(--primary) / 0);
-    }
-    50% {
-      box-shadow: 0 0 0 8px rgba(var(--primary) / 0.1);
-    }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-ring;
   }
 }

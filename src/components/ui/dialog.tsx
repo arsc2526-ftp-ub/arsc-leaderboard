@@ -43,7 +43,7 @@ const DialogContent = React.forwardRef<
         ref={ref}
         className={cn(
           "relative w-full max-w-lg",
-          "border bg-background p-5 md:p-6 shadow-xl rounded-xl md:rounded-2xl",
+          "border bg-background p-5 md:p-6 shadow-xl rounded-lg",
           className,
         )}
         style={{

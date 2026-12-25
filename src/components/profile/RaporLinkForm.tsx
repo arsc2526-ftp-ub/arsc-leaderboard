@@ -58,7 +58,7 @@ export function RaporLinkForm({ compact = false, onLinked }: RaporLinkFormProps)
   };
 
   return (
-    <div className={compact ? 'space-y-4' : 'rounded-2xl border border-primary/15 bg-primary/[0.035] p-4 sm:p-5'}>
+    <div className={compact ? 'space-y-4' : 'rounded-lg border border-primary/15 bg-primary/[0.035] p-4 sm:p-5'}>
       {!compact && (
         <div className="mb-4 flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
@@ -98,7 +98,7 @@ export function RaporLinkForm({ compact = false, onLinked }: RaporLinkFormProps)
           </Button>
         </div>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Kode hanya diverifikasi di server dan tidak disimpan oleh Leaderboard.
+          Kode hanya dipakai untuk mencocokkan data Anda dan tidak disimpan.
         </p>
       </div>
     </div>

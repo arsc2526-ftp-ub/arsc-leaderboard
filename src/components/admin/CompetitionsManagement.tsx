@@ -517,7 +517,7 @@ export function CompetitionsManagement() {
   return (
     <div className="space-y-5">
       {!isStage6Ready && (
-        <div className="flex items-start gap-3 rounded-2xl border border-warning/25 bg-warning/5 p-4">
+        <div className="flex items-start gap-3 rounded-lg border border-warning/25 bg-warning/5 p-4">
           <CircleAlert className="mt-0.5 size-5 shrink-0 text-warning" />
           <div>
             <p className="font-medium">Kategori kompetisi belum aktif</p>
@@ -542,14 +542,14 @@ export function CompetitionsManagement() {
           <DialogTrigger asChild>
             <Button onClick={openCreateDialog} className="gap-2" disabled={!isStage6Ready}>
               <Plus className="size-4" />
-              Tambah Kompetisi
+              Tambah kompetisi
             </Button>
           </DialogTrigger>
           <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
             <DialogHeader>
               <DialogTitle>{editingCompetition ? 'Edit kompetisi' : 'Buat kompetisi'}</DialogTitle>
               <DialogDescription>
-                Pilih preset untuk mulai cepat, lalu ubah nama capaian dan poin sesuai kebutuhan.
+                Pilih daftar poin yang paling dekat, lalu ubah nama capaian dan poinnya sesuai kebutuhan.
               </DialogDescription>
             </DialogHeader>
 
@@ -594,12 +594,12 @@ export function CompetitionsManagement() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border bg-muted/25 p-4 sm:p-5">
+              <div className="rounded-lg border bg-muted/25 p-4 sm:p-5">
                 <div className="space-y-2">
-                  <Label>Preset penilaian</Label>
+                  <Label>Daftar poin</Label>
                   <Select value={formData.templateId ?? 'custom'} onValueChange={applyTemplate}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Pilih preset" />
+                      <SelectValue placeholder="Pilih daftar poin" />
                     </SelectTrigger>
                     <SelectContent>
                       {templates.map((template) => (
@@ -611,7 +611,7 @@ export function CompetitionsManagement() {
                     </SelectContent>
                   </Select>
                   <p className="text-xs leading-5 text-muted-foreground">
-                    Mengganti preset akan mengisi ulang daftar capaian. Semua nilai tetap bisa diedit.
+                    Mengganti pilihan ini mengisi ulang daftar capaian di bawah. Semuanya masih bisa diubah.
                   </p>
                 </div>
 
@@ -706,7 +706,7 @@ export function CompetitionsManagement() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border p-4 sm:p-5">
+              <div className="rounded-lg border p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-semibold">Kategori atau cabang lomba</p>
@@ -807,7 +807,7 @@ export function CompetitionsManagement() {
                   Kategori <SortIcon field="category" />
                 </Button>
               </TableHead>
-              <TableHead>Skor</TableHead>
+              <TableHead>Poin</TableHead>
               <TableHead>
                 <Button variant="ghost" size="sm" onClick={() => handleSort('date')} className="-ml-2 font-semibold">
                   Tanggal <SortIcon field="date" />
@@ -820,7 +820,7 @@ export function CompetitionsManagement() {
             {sortedAndFilteredCompetitions.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
-                  Belum ada kompetisi. Gunakan preset untuk membuat yang pertama.
+                  Belum ada kompetisi. Klik Tambah kompetisi untuk menambah yang pertama.
                 </TableCell>
               </TableRow>
             ) : sortedAndFilteredCompetitions.map((competition) => {
@@ -897,7 +897,7 @@ export function CompetitionsManagement() {
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus kompetisi kosong?</AlertDialogTitle>
             <AlertDialogDescription className="space-y-2">
-              <span className="block">Penghapusan hanya diizinkan untuk kompetisi yang sudah diarsipkan dan tidak mempunyai riwayat partisipasi, verifikasi, atau usulan.</span>
+              <span className="block">Kompetisi hanya bisa dihapus kalau sudah diarsipkan dan belum pernah dipakai di pengajuan atau usulan.</span>
               <span className="block font-medium text-foreground">Data bersejarah tidak akan pernah ikut terhapus.</span>
             </AlertDialogDescription>
           </AlertDialogHeader>

@@ -174,13 +174,13 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
       if (!result.success) {
         toast({
           title: 'Kesalahan',
-          description: result.error || 'Gagal mengirim partisipasi.',
+          description: result.error || 'Pengajuan belum terkirim. Coba lagi.',
           variant: 'destructive',
         });
       } else {
         toast({
           title: 'Berhasil',
-          description: 'Permintaan partisipasi Anda telah dikirim untuk ditinjau.',
+          description: 'Pengajuan terkirim. Keputusan admin akan muncul di menu Pengajuan saya.',
         });
         setIsModalOpen(false);
         setCompetitionId('');
@@ -239,7 +239,7 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
 
       toast({
         title: 'Usulan kompetisi terkirim',
-        description: 'Admin akan memeriksa informasi lomba. Setelah diterima, pengajuan partisipasi dibuat otomatis.',
+        description: 'Admin memeriksa kompetisinya dulu. Setelah diterima, pengajuan prestasi Anda dibuat otomatis.',
       });
       setProposal({
         title: '',
@@ -269,16 +269,16 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
   return (
     <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className="h-12 gap-2 rounded-full bg-white px-6 text-slate-950 hover:bg-blue-50">
+        <Button size="lg" className="gap-2">
           <Plus className="w-5 h-5" />
-          Ajukan Partisipasi
+          Ajukan prestasi
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Ajukan Partisipasi</DialogTitle>
+          <DialogTitle>Ajukan prestasi</DialogTitle>
           <DialogDescription>
-            Pilih kompetisi yang sudah ada atau usulkan lomba baru. Semua bukti tetap ditinjau administrator.
+            Pilih kompetisi yang sudah ada, atau usulkan yang belum terdaftar. Admin memeriksa buktinya sebelum poin masuk ke peringkat.
           </DialogDescription>
         </DialogHeader>
         
@@ -287,7 +287,7 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
             <Loader2 className="w-6 h-6 animate-spin" />
           </div>
         ) : loadError ? (
-          <div className="space-y-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-5">
+          <div className="space-y-4 rounded-lg border border-destructive/20 bg-destructive/5 p-5">
             <div className="flex items-start gap-3">
               <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" />
               <div className="space-y-1.5">
@@ -302,7 +302,7 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
           </div>
         ) : !isLinkedIdentity(effectiveLinkStatus) ? (
           <div className="space-y-4 py-2">
-            <div className="rounded-2xl border border-warning/20 bg-warning/5 p-4 text-sm">
+            <div className="rounded-lg border border-warning/20 bg-warning/5 p-4 text-sm">
               <p className="font-semibold text-foreground">Hubungkan Rapor sebelum mengajukan</p>
               <p className="mt-1 leading-relaxed text-muted-foreground">
                 Ini memastikan pengajuan masuk ke identitas anggota yang benar. Anda tidak perlu menunggu admin.
@@ -442,9 +442,9 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
             </TabsContent>
 
             <TabsContent value="proposal" className="mt-5 space-y-5">
-              <div className="rounded-2xl border border-primary/15 bg-primary/[0.04] p-4 text-sm leading-6 text-muted-foreground">
+              <div className="rounded-lg border border-primary/15 bg-primary/[0.04] p-4 text-sm leading-6 text-muted-foreground">
                 Kirim informasi singkat tentang lomba. Admin akan memeriksa sumber, membuat atau menghubungkan
-                kompetisi dan kategorinya, lalu pengajuan partisipasi Anda dibuat otomatis sebagai menunggu tinjauan.
+                kompetisi dan kategorinya, lalu pengajuan prestasi Anda dibuat otomatis.
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -538,7 +538,7 @@ export function ParticipationModal({ user, linkStatus, onIdentityLinked }: Parti
                     id="proposal-notes"
                     value={proposal.memberNotes}
                     onChange={(event) => setProposal({ ...proposal, memberNotes: event.target.value })}
-                    placeholder="Informasi yang membantu admin memverifikasi lomba atau kategori."
+                    placeholder="Informasi lain yang membantu admin memeriksa kompetisi ini"
                     rows={3}
                   />
                   <p className="text-xs leading-5 text-muted-foreground">Tambahkan konteks bila nama tim, kategori, atau hasil pada bukti tidak langsung terlihat.</p>

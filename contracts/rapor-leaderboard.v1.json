@@ -29,6 +29,41 @@
       "requiredReleaseStatus": "published"
     }
   },
+  "standings": {
+    "tables": [
+      "rapor_releases",
+      "rapor_members",
+      "rapor_payloads"
+    ],
+    "releaseStatus": "published",
+    "competitions": {
+      "path": "payload.competitions",
+      "fields": [
+        "name",
+        "achievement",
+        "points"
+      ],
+      "skipWhenSource": "leaderboard"
+    },
+    "reader": "public.leaderboard_people(text), a definer function; visitors never read the tables"
+  },
+  "achievementsFile": {
+    "folder": "MULAI_DI_SINI/data_leaderboard",
+    "columns": [
+      "nama",
+      "unit",
+      "kompetisi",
+      "capaian",
+      "tanggal",
+      "bukti"
+    ],
+    "required": [
+      "nama",
+      "unit",
+      "kompetisi",
+      "capaian"
+    ]
+  },
   "privacy": {
     "publicRaporTableAccess": false,
     "accessCodeStoredByConsumer": false

@@ -195,7 +195,7 @@ export function ProfileSettingsModal({
               Memuat profil…
             </div>
           ) : loadError ? (
-            <div className="space-y-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-5">
+            <div className="space-y-4 rounded-lg border border-destructive/20 bg-destructive/5 p-5">
               <div className="space-y-2">
                 <p className="font-medium text-destructive">Profil belum dapat dimuat</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">{loadError}</p>
@@ -206,7 +206,7 @@ export function ProfileSettingsModal({
             </div>
           ) : profile || haloProfile ? (
             <div className="space-y-5">
-            <section className="rounded-2xl border bg-muted/25 p-4 sm:p-5">
+            <section className="rounded-lg border bg-muted/25 p-4 sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold">{isLinked ? 'Identitas Rapor' : 'Profil Halo PSDM'}</p>
@@ -280,7 +280,7 @@ export function ProfileSettingsModal({
             )}
 
             {!isLinked && !usesRapor && (
-              <section className="flex gap-3 rounded-2xl border border-primary/15 bg-primary/[0.04] p-4 sm:p-5">
+              <section className="flex gap-3 rounded-lg border border-primary/15 bg-primary/[0.04] p-4 sm:p-5">
                 <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Info className="size-4" />
                 </div>
@@ -293,7 +293,7 @@ export function ProfileSettingsModal({
               </section>
             )}
 
-            <section className="space-y-3 rounded-2xl border p-4 sm:p-5">
+            <section className="space-y-3 rounded-lg border p-4 sm:p-5">
               <div className="flex items-start gap-3">
                 <Avatar className="size-14 border border-border bg-muted shadow-sm">
                   {avatarUrl && (

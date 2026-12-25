@@ -1,22 +1,26 @@
+import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
-import { LeaderboardTable } from '@/components/leaderboard/LeaderboardTable';
+import { Standings } from '@/components/leaderboard/Standings';
+
+export const metadata: Metadata = { title: 'Peringkat Anggota | ARSC Leaderboard' };
 
 export default function LeaderboardPage() {
   return (
-    <div className="min-h-screen bg-muted/20">
+    <>
       <Header />
-      <main className="container py-8 sm:py-12 md:py-16">
-        <div className="mb-7 max-w-2xl md:mb-9">
-          <p className="text-sm font-semibold text-primary">Peringkat anggota</p>
-          <h1 className="mt-2 text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            Kontribusi kompetisi yang sudah diverifikasi
-          </h1>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
-            Cari nama atau pilih kategori. Urutan didasarkan pada total poin dari capaian yang telah disetujui.
-          </p>
+      <main>
+        <header className="bg-atelier-grid border-b">
+          <div className="container py-12 md:py-16">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] md:text-6xl">Peringkat anggota</h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              Diurutkan dari total poin prestasi kompetisi. Buka satu nama untuk melihat rincian prestasinya.
+            </p>
+          </div>
+        </header>
+        <div className="container py-10 md:py-14">
+          <Standings />
         </div>
-        <LeaderboardTable />
       </main>
-    </div>
+    </>
   );
 }

@@ -87,26 +87,19 @@ export function Header() {
               ← ARSC
             </a>
           )}
-          <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="ARSC Leaderboard — Beranda">
-            <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-card shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5">
-              <Image src={withBase("/arsc-logo.png")} alt="" width={32} height={32} className="size-8 object-contain" priority />
-            </span>
-            <span className="min-w-0 leading-none">
-              <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-primary">ARSC</span>
-              <span className="mt-1 block truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">
-                Leaderboard
-              </span>
-            </span>
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="ARSC Leaderboard, beranda">
+            <Image src={withBase("/arsc-logo.png")} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" priority />
+            <span className="truncate font-display text-[0.95rem] font-bold tracking-[-0.02em] sm:text-lg">ARSC Leaderboard</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
-            <Button variant="ghost" size="sm" asChild className="rounded-full px-4 text-muted-foreground">
+            <Button variant="ghost" size="sm" asChild className="text-muted-foreground">
               <Link href="/leaderboard">Peringkat</Link>
             </Button>
 
             {!isLoading && user && !isAdmin && (
-              <Button variant="outline" size="sm" asChild className="gap-2 rounded-full">
-                <Link href="/requests"><Clock className="size-4" /> Permintaan saya</Link>
+              <Button variant="outline" size="sm" asChild className="gap-2">
+                <Link href="/requests"><Clock className="size-4" /> Pengajuan saya</Link>
               </Button>
             )}
 
@@ -114,7 +107,7 @@ export function Header() {
               <Button
                 variant="outline"
                 size="sm"
-                className="ml-1 gap-2 rounded-full border-primary/25 bg-primary/5 text-primary"
+                className="ml-1 gap-2 text-primary"
                 onClick={() => setIsProfileOpen(true)}
               >
                 <Link2 className="size-4" />
@@ -123,7 +116,7 @@ export function Header() {
             )}
 
             {!isLoading && user && isAdmin && (
-              <Button variant="outline" size="sm" asChild className="ml-1 gap-2 rounded-full">
+              <Button variant="outline" size="sm" asChild className="ml-1 gap-2">
                 <Link href="/admin">
                   <Shield className="size-4" />
                   Admin
@@ -191,7 +184,7 @@ export function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button asChild size="sm" className="ml-2 rounded-full px-5 shadow-sm">
+              <Button asChild size="sm" className="ml-2 px-5">
                 <Link href="/auth">Masuk</Link>
               </Button>
             )}
@@ -200,14 +193,14 @@ export function Header() {
           <div className="flex items-center gap-1 md:hidden">
             {!isLoading && user && <NotificationCenter isAdmin={isAdmin} />}
             {!isLoading && !user && (
-              <Button asChild size="sm" className="rounded-full px-4">
+              <Button asChild size="sm" className="px-4">
                 <Link href="/auth">Masuk</Link>
               </Button>
             )}
             <Button
               variant="ghost"
               size="icon"
-              className="size-11 rounded-full"
+              className="size-11"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-label={isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={isMobileMenuOpen}
@@ -237,7 +230,7 @@ export function Header() {
 
                 {user && (
                   <>
-                    <div className="flex items-center gap-3 rounded-2xl border bg-card p-3">
+                    <div className="flex items-center gap-3 rounded-lg border bg-card p-3">
                       <Avatar className="size-10">
                         {accountAvatarUrl && (
                           <AvatarImage
@@ -253,7 +246,7 @@ export function Header() {
                       </Avatar>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{user.email}</p>
-                        <p className="mt-0.5 text-xs text-muted-foreground">{isAdmin ? 'Administrator' : 'Anggota ARSC'}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">{isAdmin ? 'Admin' : 'Anggota ARSC'}</p>
                       </div>
                     </div>
 
@@ -274,7 +267,7 @@ export function Header() {
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         <Clock className="size-4" />
-                        Permintaan saya
+                        Pengajuan saya
                       </Link>
                     )}
 

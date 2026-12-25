@@ -3,25 +3,21 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import { m, HTMLMotionProps } from "framer-motion";
 
 import { cn } from "@/lib/utils";
-import { buttonHover, buttonTap, quickSpring } from "@/lib/motion";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-md hover:bg-primary/90 hover:shadow-lg",
-        destructive: "bg-destructive text-destructive-foreground shadow-md hover:bg-destructive/90",
+        default: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
+        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-accent-foreground/20",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        // New vibrant variants
-        gradient: "btn-primary-gradient border-0",
-        success: "bg-success text-success-foreground shadow-md hover:bg-success/90",
+        success: "bg-success text-success-foreground shadow-sm hover:bg-success/90",
       },
       size: {
         default: "h-10 px-4 py-2",
@@ -52,35 +48,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-/**
- * MotionButton - A button with built-in hover/tap animations
- * Use when you want the springy interaction feel
- * 
- * Usage:
- * <MotionButton variant="default">Click me</MotionButton>
- */
-export interface MotionButtonProps
-  extends Omit<HTMLMotionProps<"button">, "ref">,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
-
-const MotionButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
-  ({ className, variant, size, children, ...props }, ref) => {
-    return (
-      <m.button
-        ref={ref}
-        className={cn(buttonVariants({ variant, size, className }))}
-        whileHover={buttonHover}
-        whileTap={buttonTap}
-        transition={quickSpring}
-        {...props}
-      >
-        {children}
-      </m.button>
-    );
-  },
-);
-MotionButton.displayName = "MotionButton";
-
-export { Button, MotionButton, buttonVariants };
+export { Button, buttonVariants };

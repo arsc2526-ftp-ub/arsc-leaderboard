@@ -49,4 +49,12 @@ assert.match(stage4, /INSERT INTO public\.profiles/);
 assert.match(stage4, /REVOKE ALL ON FUNCTION public\.link_arsc_account_from_reference[\s\S]+FROM PUBLIC, anon, authenticated/);
 assert.match(stage4, /GRANT EXECUTE ON FUNCTION public\.link_arsc_account_from_reference[\s\S]+TO service_role/);
 
+const stage8 = readFileSync('deployment/remote/stage8_periods.sql', 'utf8');
+const standings = readFileSync('src/lib/standings.ts', 'utf8');
+assert.match(stage8, /y\.payload -> 'competitions'/);
+assert.match(stage8, /r\.status = 'published'/);
+for (const field of contract.standings.competitions.fields) assert.ok(stage8.includes(`item ->> '${field}'`), `Standings do not read ${field}.`);
+assert.ok(stage8.includes(`item ->> 'source' IS DISTINCT FROM '${contract.standings.competitions.skipWhenSource}'`));
+assert.ok(standings.includes(`[['${contract.achievementsFile.columns.join("', '")}']`), 'The Rapor file has other columns than the contract.');
+
 process.stdout.write('Rapor-Leaderboard consumer contract passed.\n');

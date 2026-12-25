@@ -75,7 +75,7 @@ export function NotificationCenter({ isAdmin }: NotificationCenterProps) {
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[min(23rem,calc(100vw-2rem))] rounded-2xl p-0">
+      <PopoverContent align="end" className="w-[min(23rem,calc(100vw-2rem))] rounded-lg p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <div>
             <p className="text-sm font-semibold">Notifikasi</p>

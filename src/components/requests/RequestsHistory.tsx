@@ -94,7 +94,7 @@ export function RequestsHistory({ user, className }: RequestsHistoryProps) {
 
   if (loadError) {
     return (
-      <div className="space-y-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-5">
+      <div className="space-y-4 rounded-lg border border-destructive/20 bg-destructive/5 p-5">
         <div className="flex items-start gap-3">
           <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" />
           <div className="space-y-1.5">
@@ -111,10 +111,10 @@ export function RequestsHistory({ user, className }: RequestsHistoryProps) {
 
   if (participations.length === 0 && proposals.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed py-12 text-center text-muted-foreground">
+      <div className="rounded-lg border border-dashed py-12 text-center text-muted-foreground">
         <Clock className="mx-auto mb-3 size-8 opacity-50" />
         <p className="font-medium text-foreground">Belum ada pengajuan</p>
-        <p className="mt-1 text-sm">Ajukan partisipasi atau usulkan kompetisi untuk memulai.</p>
+        <p className="mt-1 text-sm">Ajukan prestasi pertama Anda dari beranda.</p>
       </div>
     );
   }
@@ -128,7 +128,7 @@ export function RequestsHistory({ user, className }: RequestsHistoryProps) {
             <p className="mt-1 text-xs leading-5 text-muted-foreground">Pantau keputusan dan jawab permintaan informasi dari admin di percakapan yang sama.</p>
           </div>
           {proposals.map((proposal) => (
-            <article key={proposal.id} className="space-y-4 rounded-2xl border bg-card p-4 sm:p-5">
+            <article key={proposal.id} className="space-y-4 rounded-lg border bg-card p-4 sm:p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h3 className="font-semibold">{proposal.proposed_title}</h3>
@@ -153,11 +153,11 @@ export function RequestsHistory({ user, className }: RequestsHistoryProps) {
       {participations.length > 0 && (
         <section className={`${proposals.length ? 'mt-8' : ''} space-y-4`}>
           <div>
-            <p className="text-sm font-semibold">Pengajuan partisipasi</p>
+            <p className="text-sm font-semibold">Pengajuan prestasi</p>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">Keputusan, poin, dan alasan peninjauan tersimpan bersama riwayat percakapannya.</p>
           </div>
           {participations.map((participation) => (
-            <article key={participation.id} className="space-y-4 rounded-2xl border bg-card p-4 sm:p-5">
+            <article key={participation.id} className="space-y-4 rounded-lg border bg-card p-4 sm:p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h3 className="font-semibold">{participation.competition?.title ?? 'Kompetisi'}</h3>
@@ -174,7 +174,7 @@ export function RequestsHistory({ user, className }: RequestsHistoryProps) {
               )}
               {participation.status === 'approved' && participation.awarded_points !== null && (
                 <div className="flex items-center justify-between gap-3 rounded-xl bg-success/5 px-3 py-2 text-sm">
-                  <span>{participation.awarded_achievement || 'Terverifikasi'}</span>
+                  <span>{participation.awarded_achievement || 'Disetujui'}</span>
                   <span className="font-semibold text-success">+{participation.awarded_points} poin</span>
                 </div>
               )}

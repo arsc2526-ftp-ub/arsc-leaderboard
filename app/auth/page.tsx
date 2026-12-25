@@ -5,8 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { m } from 'framer-motion';
-import { ArrowLeft, BadgeCheck, FileCheck2, Link2, Loader2, Lock, Mail } from 'lucide-react';
-import { z } from 'zod';
+import { ArrowLeft, Loader2, Lock, Mail } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,14 +15,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { withBase } from '@/lib/base-path';
 
-const emailSchema = z.string().email('Masukkan alamat email yang valid');
-const passwordSchema = z.string().min(6, 'Kata sandi minimal 6 karakter');
-
-const identityNotes = [
-  { icon: BadgeCheck, text: 'Gunakan akun email dan kata sandi Halo PSDM yang sama.' },
-  { icon: Link2, text: 'Hubungkan kode akses Rapor satu kali.' },
-  { icon: FileCheck2, text: 'Partisipasi dihitung setelah ditinjau admin.' },
-];
 
 export default function AuthPage() {
   const [loginEmail, setLoginEmail] = useState('');
@@ -44,10 +35,8 @@ export default function AuthPage() {
 
   const validate = (email: string, password: string) => {
     const errors: { email?: string; password?: string } = {};
-    const emailResult = emailSchema.safeParse(email);
-    const passwordResult = passwordSchema.safeParse(password);
-    if (!emailResult.success) errors.email = emailResult.error.errors[0].message;
-    if (!passwordResult.success) errors.password = passwordResult.error.errors[0].message;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Masukkan alamat email yang valid';
+    if (password.length < 6) errors.password = 'Kata sandi minimal 6 karakter';
     return errors;
   };
 
@@ -99,7 +88,7 @@ export default function AuthPage() {
 
     toast({
       title: 'Akun berhasil dibuat',
-      description: 'Periksa email bila verifikasi diperlukan, lalu masuk dan hubungkan Rapor.',
+      description: 'Kalau ada email konfirmasi, buka dulu link di dalamnya. Setelah itu masuk dan hubungkan Rapor.',
     });
   };
 
@@ -110,48 +99,19 @@ export default function AuthPage() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
     >
-      <section className="relative hidden overflow-hidden bg-[hsl(222_47%_8%)] px-6 py-8 text-white sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:px-14 lg:py-12">
-        <div className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_20%_20%,hsl(217_91%_60%/0.24),transparent_32%),radial-gradient(circle_at_80%_85%,hsl(160_84%_45%/0.14),transparent_30%)]" />
-        <div className="relative">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white">
-            <ArrowLeft className="size-4" />
-            Kembali ke Leaderboard
-          </Link>
-        </div>
-
-        <div className="relative mx-auto mt-12 max-w-xl lg:mx-0 lg:mt-16">
-          <div className="flex items-center gap-3">
-            <span className="flex size-12 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white">
-              <Image src={withBase("/arsc-logo.png")} alt="Logo ARSC" width={42} height={42} className="size-10 object-contain" priority />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">ARSC</p>
-              <p className="mt-1 font-semibold">Leaderboard</p>
-            </div>
-          </div>
-
-          <h1 className="mt-8 max-w-lg text-balance text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-            Satu akun ARSC untuk Halo PSDM dan Leaderboard.
-          </h1>
-          <p className="mt-5 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">
-            Masuk dengan akun Halo PSDM. Nama, bidang/biro, dan jabatan tetap diverifikasi dari Rapor ARSC.
+      <section className="hidden bg-ocean-950 px-14 py-12 text-white lg:flex lg:min-h-screen lg:flex-col lg:justify-between">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 self-start text-sm text-white/75 transition-colors hover:text-white">
+          <ArrowLeft className="size-4" />
+          Kembali ke Leaderboard
+        </Link>
+        <div className="max-w-xl">
+          <Image src={withBase("/arsc-logo.png")} alt="Logo ARSC" width={72} height={72} className="size-[4.5rem] rounded-full bg-white object-contain p-1" priority />
+          <h1 className="mt-8 text-4xl font-extrabold leading-tight tracking-[-0.03em] xl:text-5xl">Satu akun untuk layanan ARSC</h1>
+          <p className="mt-5 max-w-lg leading-7 text-white/75">
+            Akun Halo PSDM bisa langsung dipakai di sini. Nama, unit, dan jabatan Anda diambil dari Rapor.
           </p>
-
-          <ul className="mt-8 space-y-4">
-            {identityNotes.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-3 text-sm text-slate-200">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-white/[0.08] text-blue-300">
-                  <Icon className="size-4" />
-                </span>
-                {text}
-              </li>
-            ))}
-          </ul>
         </div>
-
-        <p className="relative mt-12 hidden text-xs text-slate-500 lg:block">
-          Agritech Research and Study Club · 2025/2026
-        </p>
+        <p className="text-sm text-white/60">Agritech Research and Study Club</p>
       </section>
 
       <section className="flex min-h-[100dvh] items-center px-4 py-6 sm:px-8 lg:min-h-screen lg:px-12 lg:py-10">
@@ -166,14 +126,13 @@ export default function AuthPage() {
             </div>
           </div>
           <div className="mb-6">
-            <p className="text-sm font-semibold text-primary">Akses anggota</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em]">Masuk atau buat akun</h2>
+            <h2 className="text-3xl font-bold tracking-[-0.03em]">Masuk atau buat akun</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Sudah punya akun Halo PSDM? Gunakan email dan kata sandi yang sama, lalu hubungkan kode Rapor sekali saja.
+              Pakai email dan kata sandi yang sama dengan Halo PSDM. Kode Rapor hanya diminta sekali.
             </p>
           </div>
 
-          <Card className="rounded-3xl border-border/80 shadow-[0_22px_70px_-44px_hsl(var(--foreground)/0.45)]">
+          <Card>
             <Tabs defaultValue="signin" className="w-full">
               <CardHeader className="pb-3">
                 <TabsList className="grid h-11 w-full grid-cols-2 rounded-xl p-1">
@@ -243,7 +202,7 @@ export default function AuthPage() {
                       disabled={isLoading}
                     />
                     <div className="rounded-xl bg-muted/55 p-3 text-xs leading-5 text-muted-foreground">
-                      Akun yang dibuat di sini juga dapat digunakan di Halo PSDM. Identitas organisasi disinkronkan dari Rapor.
+                      Akun ini juga bisa dipakai di Halo PSDM. Nama dan unit Anda diambil dari Rapor.
                     </div>
                   </CardContent>
                   <CardFooter>

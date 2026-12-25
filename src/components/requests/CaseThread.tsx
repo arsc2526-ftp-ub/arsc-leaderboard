@@ -83,7 +83,7 @@ export function CaseThread({ caseType, caseId, currentUserId, isAdmin = false, c
   if (isUnavailable) return null;
 
   return (
-    <section className={`rounded-2xl border bg-muted/20 ${compact ? 'p-3' : 'p-4'}`} aria-label="Percakapan pengajuan">
+    <section className={`rounded-lg border bg-muted/20 ${compact ? 'p-3' : 'p-4'}`} aria-label="Percakapan pengajuan">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <MessageCircle className="size-4 text-primary" />
@@ -108,7 +108,7 @@ export function CaseThread({ caseType, caseId, currentUserId, isAdmin = false, c
             key={message.id}
             className={`rounded-xl border p-3 text-sm ${
               message.visibility === 'admins_only'
-                ? 'border-amber-300/50 bg-amber-50/70 dark:bg-amber-950/15'
+                ? 'border-warning/30 bg-warning/10'
                 : message.author_role === 'system'
                   ? 'bg-muted/50'
                   : 'bg-background'

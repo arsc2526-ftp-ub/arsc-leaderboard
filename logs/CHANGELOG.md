@@ -5,6 +5,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 ### Added
+- Standings read live from the chosen Rapor release, with details per achievement, unit and period filters, and archived periods.
+- Admin panel tabs for members, periods, and admin access. Members can be pasted from Excel.
+- CSV of achievements for Rapor.
+- Officer guide in `MULAI_DI_SINI/BACA_DULU.md`.
+
+### Changed
+- Design, fonts, colours, and logo follow arsc-home. Wording rewritten in plain Indonesian.
+- `npm run test:db` and `npm run test:e2e` no longer need Docker or a Supabase project.
+
+### Security
+- Next.js 16.5.3, sharp 0.35.6, and cross-spawn 7.1.2.
+- The image optimiser no longer fetches images from other websites.
+
+### Added
 - Optional Multi-Zones support: set `NEXT_PUBLIC_BASE_PATH=/app/leaderboard` to serve under the shared ARSC domain (off by default). `← ARSC` back link when active.
 - Planned-change spec `docs/MULTI_ZONE_MIGRATION.md` for serving Leaderboard at `/app/leaderboard` on the shared ARSC domain (documentation only).
 - Modular logging protocol (`logs/` directory with activity, decision, and changelog files).
