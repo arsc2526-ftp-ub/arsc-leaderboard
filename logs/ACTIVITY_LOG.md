@@ -5,10 +5,10 @@
 - **Actions**:
   - Content width, page margins, title sizes, page headers, top bar, and footer now match arsc-home (DEC-009).
   - The logo uses the same sizes as arsc-home.
-  - The Halo position `STAF` is shown as "Staf". Members promoted at the midterm meeting are no longer called "Anggota Muda"; their data changes through `ARSC/misc/sql-produksi/16-staf.sql`, which has not been applied yet.
-  - Four achievements missing from the standings are prepared in `ARSC/misc/sql-produksi/14-prestasi-leaderboard.sql`, also not applied yet.
+  - The Halo position `STAF` is shown as "Staf". Members promoted at the midterm meeting are no longer called "Anggota Muda"; their data changes through `ARSC/misc/sql-produksi/16-staf.sql`, applied on 28 December 2026 with the owner's approval.
+  - Four achievements missing from the standings were added through `ARSC/misc/sql-produksi/14-prestasi-leaderboard.sql` on the same day.
 - **Files**: `app/`, `src/components/layout/`, `src/lib/sharedProfile.ts`, `tailwind.config.ts`, `logs/*`.
-- **Verification**: Unit, database, and 14 browser tests, tsc, ESLint, and `next build` pass. Checked at 390, 768, and 1280 px. Both SQL files passed a rolled-back run in `arsc-test`.
+- **Verification**: Unit, database, and 14 browser tests, tsc, ESLint, and `next build` pass. Checked at 390, 768, and 1280 px. Both SQL files reported PASS in `arsc-test`, then in `arsc`. The live standings show 78 achievements from 37 members.
 
 ### [2026-12-25 18:04] [Claude Code / Rapor link variable connected again]
 - **Goal**: Restore linking an account to its Rapor data.
