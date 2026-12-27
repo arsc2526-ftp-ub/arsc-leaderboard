@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Officer guide in `MULAI_DI_SINI/BACA_DULU.md`.
 
 ### Changed
+- Page width, headers, top bar, footer, and logo size follow arsc-home.
 - New HD ARSC logo and a browser icon shared by all ARSC sites. The icon link was broken before.
 - Design, fonts, colours, and logo follow arsc-home. Wording rewritten in plain Indonesian.
 - `npm run test:db` and `npm run test:e2e` no longer need Docker or a Supabase project.

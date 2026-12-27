@@ -76,3 +76,11 @@
 - **Decision**: Sign out with scope `local`, and set the function region to `sin1`.
 - **Consequences**: Signing out everywhere now means signing out of each site, or changing the password.
 - **Affected**: `src/hooks/useAuth.tsx`, `vercel.json`.
+
+### [DEC-009] Page measurements follow arsc-home
+- **Date**: 2026-12-27
+- **Status**: Accepted
+- **Context**: The content width, header height, and title sizes differed between ARSC sites.
+- **Decision**: Pages use one `PageHeader`, a 1280 px container with 16 px margins on phones and 32 px from 768 px, a 64 px top bar, and titles from 36 to 60 px.
+- **Alternatives**: A shared component package. Each repository is released on its own, so the package would add a release step for a few measurements.
+- **Affected**: `src/components/layout/`, `app/globals.css`, `tailwind.config.ts`.

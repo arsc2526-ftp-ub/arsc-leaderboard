@@ -32,11 +32,11 @@ export default function HomePage() {
       <Header />
       <main>
         <section className="bg-atelier-grid border-b">
-          <div className="container py-16 md:py-24 lg:py-28">
-            <m.h1 {...reveal(0)} className="max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-7xl">
+          <div className="container py-14 md:py-20">
+            <m.h1 {...reveal(0)} className="max-w-4xl text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] md:text-6xl">
               Prestasi anggota ARSC
             </m.h1>
-            <m.p {...reveal(0.07)} className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            <m.p {...reveal(0.07)} className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Peringkat kompetisi anggota Agritech Research and Study Club, tersambung langsung dengan Rapor.
             </m.p>
             <m.div {...reveal(0.14)} className="mt-9 flex flex-wrap items-center gap-3">

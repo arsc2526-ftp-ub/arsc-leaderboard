@@ -1,5 +1,15 @@
 # Activity Log
 
+### [2026-12-27 23:44] [Claude Code / Layout and logo follow arsc-home]
+- **Goal**: The owner noticed that arsc-home, Printing, and Leaderboard did not line up, and asked for arsc-home to be the reference.
+- **Actions**:
+  - Content width, page margins, title sizes, page headers, top bar, and footer now match arsc-home (DEC-009).
+  - The logo uses the same sizes as arsc-home.
+  - The Halo position `STAF` is shown as "Staf". Members promoted at the midterm meeting are no longer called "Anggota Muda"; their data changes through `ARSC/misc/sql-produksi/16-staf.sql`, which has not been applied yet.
+  - Four achievements missing from the standings are prepared in `ARSC/misc/sql-produksi/14-prestasi-leaderboard.sql`, also not applied yet.
+- **Files**: `app/`, `src/components/layout/`, `src/lib/sharedProfile.ts`, `tailwind.config.ts`, `logs/*`.
+- **Verification**: Unit, database, and 14 browser tests, tsc, ESLint, and `next build` pass. Checked at 390, 768, and 1280 px. Both SQL files passed a rolled-back run in `arsc-test`.
+
 ### [2026-12-25 18:04] [Claude Code / Rapor link variable connected again]
 - **Goal**: Restore linking an account to its Rapor data.
 - **Actions**: `RAPOR_ACCESS_CODE_PEPPER` is a Vercel team variable and did not move with the project. With the owner's approval it was linked to this project, and the same commit was redeployed. The variable's value was corrected at 18:41 and the site was redeployed once more.

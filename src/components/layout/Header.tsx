@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, m } from 'framer-motion';
 import {
   BadgeCheck,
@@ -31,6 +31,7 @@ import {
 import { AboutModal, HelpModal, ProfileSettingsModal } from '@/components/modals';
 import { NotificationCenter } from '@/components/notifications/NotificationCenter';
 import { BASE_PATH, withBase } from '@/lib/base-path';
+import { cn } from '@/lib/utils';
 
 export function Header() {
   const {
@@ -50,6 +51,16 @@ export function Header() {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isRefreshingAccount, setIsRefreshingAccount] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const onStandings = usePathname() === '/leaderboard';
+
+  // Dua batas, supaya tingginya tidak bolak-balik di sekitar satu titik.
+  useEffect(() => {
+    const onScroll = () => setScrolled((was) => window.scrollY > (was ? 24 : 32));
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const isIdentityLinked = linkStatus === 'linked_exact' || linkStatus === 'manually_linked';
   const isHaloOperator = accountRole?.toUpperCase() === 'PH';
@@ -80,7 +91,7 @@ export function Header() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="container flex h-[4.5rem] items-center justify-between gap-4">
+        <div className={cn('container flex items-center justify-between gap-4 transition-[height] duration-300', scrolled ? 'h-16' : 'h-20')}>
           {/* Back to the ARSC site (cross-zone: plain <a>, only when served under the shared domain) */}
           {BASE_PATH && (
             <a href="/" className="hidden shrink-0 text-sm font-semibold text-muted-foreground hover:text-foreground sm:inline">
@@ -88,14 +99,22 @@ export function Header() {
             </a>
           )}
           <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="ARSC Leaderboard, beranda">
-            <Image src={withBase("/arsc-logo.png")} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" priority />
-            <span className="truncate font-display text-[0.95rem] font-bold tracking-[-0.02em] sm:text-lg">ARSC Leaderboard</span>
+            <Image src={withBase("/arsc-logo.png")} alt="" width={148} height={84} className="h-10 w-auto shrink-0 object-contain md:h-11" priority />
+            <span className="truncate font-display text-[0.95rem] font-bold tracking-[-0.02em] sm:text-lg"><span className="hidden sm:inline">ARSC </span>Leaderboard</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
-            <Button variant="ghost" size="sm" asChild className="text-muted-foreground">
-              <Link href="/leaderboard">Peringkat</Link>
-            </Button>
+            <Link
+              href="/leaderboard"
+              aria-current={onStandings ? 'page' : undefined}
+              className={cn(
+                'group relative inline-flex min-h-11 items-center px-3 text-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                onStandings ? 'font-semibold text-primary' : 'font-medium text-foreground/80',
+              )}
+            >
+              Peringkat
+              <span aria-hidden className={cn('absolute inset-x-3 bottom-1.5 origin-left bg-primary', onStandings ? 'h-px' : 'h-0.5 scale-x-0 transition-transform duration-200 ease-out group-hover:scale-x-100')} />
+            </Link>
 
             {!isLoading && user && !isAdmin && (
               <Button variant="outline" size="sm" asChild className="gap-2">

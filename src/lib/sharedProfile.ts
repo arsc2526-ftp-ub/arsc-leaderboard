@@ -10,6 +10,7 @@ const HALO_UNIT_LABELS: Record<string, string> = {
 
 const HALO_POSITION_LABELS: Record<string, string> = {
   ANGGOTA_MUDA: 'Anggota Muda',
+  STAF: 'Staf',
   STAF_AHLI: 'Staf Ahli',
   PENGURUS_HARIAN: 'Pengurus Harian',
 };

@@ -96,6 +96,13 @@
 
 @layer components {
   /* Grid paper behind page headers, as on the ARSC site */
+  /* Tepi isi sama dengan arsc-home: 16px di ponsel, 32px mulai tablet. */
+  @media (min-width: 768px) {
+    .container {
+      padding-inline: 2rem;
+    }
+  }
+
   .bg-atelier-grid {
     background-color: hsl(var(--background));
     background-image:
